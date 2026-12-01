@@ -171,7 +171,8 @@
   font-size: 0.72rem;
   font-family: var(--font-mono);
   color: var(--text-2);
-  background: var(--card);
+  background: rgba(10, 10, 10, 0.80);
+  backdrop-filter: blur(10px);
   border: 1px dashed var(--border-strong);
   padding: 6px 10px;
   border-radius: 8px;
@@ -192,9 +193,11 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  background: var(--card);
+  background: rgba(10, 10, 10, 0.80);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .chip-title {

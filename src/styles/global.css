@@ -1,22 +1,29 @@
 /* ============================================================
    Design system — Pranav Bhat portfolio
-   Premium pure black & white
+   Abstract bokeh background + glassmorphism
    ============================================================ */
 
 :root {
   /* Core palette */
   --bg: #000000;
-  --bg-2: #0a0a0a;
-  --bg-3: #0d0d0d;
-  --card: #111111;
+  --bg-2: transparent;
+  --bg-3: transparent;
+
+  /* Glass card — semi-transparent black */
+  --card: rgba(10, 10, 10, 0.70);
+  --card-hover: rgba(15, 15, 15, 0.82);
+
   --text: #ffffff;
-  --text-2: #b3b3b3;
-  --border: #292929;
-  --border-strong: #3d3d3d;
+  --text-2: #e0e0e0;
+  --border: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.32);
   --hover-bg: #ffffff;
   --hover-text: #000000;
 
-  /* Semantic aliases (used across components) */
+  /* Overlay above background image */
+  --overlay: rgba(0, 0, 0, 0.65);
+
+  /* Semantic aliases */
   --accent: #ffffff;
   --accent-2: #e5e5e5;
   --accent-soft: rgba(255, 255, 255, 0.08);
@@ -42,8 +49,44 @@ html {
   scroll-padding-top: 84px;
 }
 
+/* ---- Fixed background + dark overlay ---- */
+#site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url('/images/portfolio-background.webp');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* Fallback: solid black when image hasn't loaded */
+#site-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  z-index: -1;
+}
+
+/* Dark translucent overlay — sits above image, below content */
+#site-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--overlay);
+  z-index: 0;
+}
+
+/* Mobile: disable fixed attachment (iOS rubber-band issue) */
+@media (max-width: 768px) {
+  #site-bg {
+    background-attachment: scroll;
+  }
+}
+
 body {
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
   font-family: var(--font-body);
   font-size: 16px;
@@ -53,7 +96,7 @@ body {
 }
 
 ::selection {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.9);
   color: #000000;
 }
 
@@ -67,6 +110,7 @@ body {
 section {
   padding: 96px 0;
   position: relative;
+  background: transparent;
 }
 
 .section-label {
@@ -111,6 +155,8 @@ h2.section-title {
   cursor: pointer;
   transition: background 0.25s var(--ease), color 0.25s var(--ease),
     border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  position: relative;
+  z-index: 1;
 }
 
 .btn:focus-visible {
@@ -118,7 +164,7 @@ h2.section-title {
   outline-offset: 3px;
 }
 
-/* Primary: white bg, black text. Hover inverts. */
+/* Primary: white bg, black text */
 .btn-primary {
   background: #ffffff;
   color: #000000;
@@ -126,17 +172,18 @@ h2.section-title {
 }
 
 .btn-primary:hover {
-  background: #000000;
+  background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
   border-color: #ffffff;
   transform: translateY(-2px);
 }
 
-/* Secondary: black bg, white text, thin white border. Hover inverts. */
+/* Secondary: glass bg, white text, white border */
 .btn-outline {
-  background: #000000;
-  border: 1px solid #ffffff;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   color: #ffffff;
+  backdrop-filter: blur(8px);
 }
 
 .btn-outline:hover {
@@ -158,11 +205,13 @@ h2.section-title {
   transform: translateY(0);
 }
 
-/* ---- Cards ---- */
+/* ---- Glass cards ---- */
 .card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .card:hover {
@@ -178,16 +227,16 @@ h2.section-title {
   font-size: 0.78rem;
   font-weight: 500;
   font-family: var(--font-mono);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.07);
   border: 1px solid var(--border);
   color: var(--text-2);
   transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.2s;
 }
 
 .badge:hover {
-  border-color: #ffffff;
-  background: #ffffff;
-  color: #000000;
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
   transform: translateY(-1px);
 }
 
@@ -235,24 +284,24 @@ img {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: rgba(0, 0, 0, 0.5);
 }
 ::-webkit-scrollbar-thumb {
-  background: #292929;
+  background: rgba(255, 255, 255, 0.15);
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3d3d3d;
+  background: rgba(255, 255, 255, 0.28);
 }
 
-/* ---- Ambient (monochrome only) ---- */
+/* ---- Ambient glows (subtle, sits above overlay) ---- */
 .glow {
   position: absolute;
   border-radius: 50%;
   filter: blur(100px);
   pointer-events: none;
   z-index: 0;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.025);
 }
 
 @media (prefers-reduced-motion: reduce) {

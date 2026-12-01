@@ -22,6 +22,7 @@ export default function App() {
 
   return (
     <>
+      <div id="site-bg" aria-hidden="true" />
       <a className="skip-link" href="#main">
         Skip to main content
       </a>
