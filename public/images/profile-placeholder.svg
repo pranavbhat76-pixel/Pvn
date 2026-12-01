@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <rect width="480" height="480" fill="#111111"/>
+  <circle cx="240" cy="240" r="170" fill="none" stroke="#292929" stroke-width="3"/>
+  <circle cx="240" cy="185" r="62" fill="#1a1a1a"/>
+  <circle cx="240" cy="178" r="46" fill="#222222"/>
+  <path d="M 130 380 Q 240 260 350 380 L 350 480 L 130 480 Z" fill="#1a1a1a"/>
+  <text x="240" y="452" font-family="Arial, sans-serif" font-size="22" fill="#B3B3B3" text-anchor="middle">PROFILE PHOTO PLACEHOLDER</text>
+  <text x="240" y="478" font-family="Arial, sans-serif" font-size="16" fill="#666666" text-anchor="middle">Replace with public/images/profile.jpg</text>
+</svg>
